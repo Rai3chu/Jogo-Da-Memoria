@@ -1,0 +1,233 @@
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+body{
+    background: linear-gradient(to bottom, rgb(0, 0, 0), rgb(7, 0, 0), rgb(32, 0, 0), rgb(95, 0, 0));
+    color: azure;
+    background-size: cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    min-height: 100vh;
+    width: 100%;
+    font-family: "Cinzel", serif;
+    font-optical-sizing: auto;
+    font-style: normal;
+    overflow: hidden; /* Evita barras de rolagem por causa das brasas */
+}
+
+/* Menu -----------------------------------------------------------------------*/
+#menu{
+display: flex;
+justify-content: center;
+align-items: center;
+flex-direction: column;
+}
+
+.logo{
+  display: block;
+  position: relative;
+  bottom: 15vh;
+  width: 400px;
+  
+}
+
+.conteudo{
+    z-index: 5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+}
+
+.buttom{
+  z-index: 5;
+  font-family:"Cinzel", serif;
+  color: azure;
+  background-color: #080808;
+  width: 140px;
+  height: 50px;
+  border-radius: 10px;
+  border: none;
+  margin-left: 10px;
+  transition: transform 0.2s ease-in-out;
+  text-shadow: 1px 1px 2px rgb(175, 175, 175),
+             -1px -1px 2px rgb(184, 184, 184);
+
+}
+
+.buttom:hover{
+  transform: scale(1.1);
+}
+
+#btn1{   /*Facil*/
+background-color: #998774;
+}
+#btn2{   /*Médio*/
+background-color: #494f55;
+}
+#btn3{   /*Dificil*/
+background-color: #781414;
+}
+#btn4{ /*Vazio*/
+display: none ;  
+background-color: #070707;
+text-shadow: 1px 1px 2px white,
+             -1px -1px 2px white,
+             2px 2px 2px rgb(37, 37, 37),
+             -2px -2px 2px rgb(46, 46, 46);
+}
+
+.comecar{
+  z-index: 2;
+  font-family:"Cinzel", serif;
+  color: rgb(0, 0, 0);
+  font-size: larger;
+  font-weight: 800;
+  background-color: #e4e4e4;
+  width: 170px;
+  height: 60px;
+  border-radius: 4px;
+  border: none;
+  margin: 10px;
+  transition: transform 0.3s ease-in-out;
+  text-shadow: 1px 1px 2px rgb(180, 180, 180),
+             -1px -1px 2px rgb(163, 163, 163),
+             2px 2px 2px rgb(224, 224, 224),
+             -2px -2px 2px rgb(214, 214, 214);
+}
+
+.comecar:hover{
+  transform: scale(1.1);
+}
+
+/* Jogo -----------------------------------------------------------------------*/
+#jogo{
+  display: none;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+.linha{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: row;
+  padding: 25px;
+  gap: 35px;
+}
+
+.card{
+  height: 180px;
+  transition: transform 0.2s ease-in-out;
+}
+.card:hover{
+  transform: scale(1.2);
+}
+
+#voltar{
+  display: block;
+  background-image: url(timerbg.png);
+  background-size: contain;
+  background-size: cover;
+  background-color: transparent;
+  font-family: "Cinzel",serif;
+  font-size: 1.3em;
+  color: white;
+  height: 60px;
+  width: 100px;
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  border: none;
+  padding-top: 8px;
+  cursor: pointer;
+}
+
+.timer{
+  font-family: "Cinzel", serif;
+  margin-top: 20px;
+}
+
+/* Animação de brasas ======================================================================= */
+.ember {
+  width: 8px;
+  height: 16px;
+  background-color: #ff3c22; 
+  border-radius: 50%; 
+  box-shadow: 0 0 10px #ff5a28, 0 0 20px #ff5722; 
+  position: fixed;
+  top: 100%; 
+  z-index: 0; 
+  user-select: none;
+  cursor: default;
+  pointer-events: none;
+
+ 
+  animation: ember-rise 5s linear infinite;
+}
+
+/* A div interna cuida APENAS de balançar */
+.ember .inner {
+  width: 100%;
+  height: 100%;
+  animation: ember-shake 4s ease-in-out infinite;
+}
+
+
+
+/* Keyframes: O movimento propriamente dito */
+@keyframes ember-rise {
+  0% { transform: translateY(0); opacity: 0; }
+  10% { opacity: 1; }
+  80% { opacity: 0; }
+  100% { transform: translateY(-115vh); }
+}
+
+@keyframes ember-shake {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(50px); } /* Vai para a direita no meio do caminho e volta */
+}
+/* Variações individuais (Delay e Posição) */
+/* Corrigido o (0) para (12) e revisado os seletores */
+
+.ember:nth-of-type(12) { left: 1%; animation-delay: 0s; }
+.ember:nth-of-type(12) .inner { animation-delay: 0s; }
+
+.ember:first-of-type { left: 10%; animation-delay: 1s; }
+.ember:first-of-type .inner { animation-delay: 1s; }
+
+.ember:nth-of-type(2) { left: 20%; animation-delay: .5s; }
+.ember:nth-of-type(2) .inner { animation-delay: 6s; }
+
+.ember:nth-of-type(3) { left: 30%; animation-delay: 2s; }
+.ember:nth-of-type(3) .inner { animation-delay: 4s; }
+
+.ember:nth-of-type(4) { left: 40%; animation-delay: 2s; }
+.ember:nth-of-type(4) .inner { animation-delay: 2s; }
+
+.ember:nth-of-type(5) { left: 50%; animation-delay: 3s; }
+.ember:nth-of-type(5) .inner { animation-delay: 8s; }
+
+.ember:nth-of-type(6) { left: 60%; animation-delay: 2s; }
+.ember:nth-of-type(6) .inner { animation-delay: 6s; }
+
+.ember:nth-of-type(7) { left: 70%; animation-delay: 1s; }
+.ember:nth-of-type(7) .inner { animation-delay: 2.5s; }
+
+.ember:nth-of-type(8) { left: 80%; animation-delay: 0s; }
+.ember:nth-of-type(8) .inner { animation-delay: 1s; }
+
+.ember:nth-of-type(9) { left: 90%; animation-delay: 1.5s; }
+.ember:nth-of-type(9) .inner { animation-delay: 3s; }
+
+.ember:nth-of-type(10) { left: 25%; animation-delay: 0s; }
+.ember:nth-of-type(10) .inner { animation-delay: 2s; }
+
+.ember:nth-of-type(11) { left: 65%; animation-delay: 2.5s; }
+.ember:nth-of-type(11) .inner { animation-delay: 4s; }
