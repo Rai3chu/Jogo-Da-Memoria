@@ -14,15 +14,23 @@ let cards = [
     ["grindle.png",11, 10]
 ];
 
- function jogoMemoria(){
-  
- }
+function embaralhar(array) { 
+    return [...array].sort(() => Math.random() - 0.5);
+}
+
+function jogo(){
+
+}
 
  function comecarjogo(){
     document.getElementById("menu").style.display = "none"
     document.getElementById("jogo").style.display = "flex"
+
+    
     
  }
+
+ 
 
 
  function irmenu(){

@@ -15,45 +15,80 @@
 <body>
 
     <div id="menu">
-    <img class="logo" src="logo.png" alt="Jogo da memória">
-
-    <div style="position: relative; bottom: 9vh;"> 
-        <button class="buttom" id="btn1">Fácil</button>
-        <button class="buttom" id="btn2">Normal</button>
-        <button class="buttom" id="btn3">Dificil</button>
-        <button class="buttom" id="btn4">Vazio</button>
-    </div>
-    <button class="comecar" onclick="comecarjogo()" >Começar</button>
+        <img class="logo" src="logo.png" alt="Jogo da memória">
+        <div class="botoes"> 
+            <button class="buttom" id="btn1">Fácil</button>
+            <button class="buttom" id="btn2">Normal</button>
+            <button class="buttom" id="btn3">Dificil</button>
+            <button class="buttom" id="btn4">Vazio</button>
+        </div>
+        <button class="comecar" onclick="comecarjogo()">Começar</button>
     </div>
     
     <div id="jogo">
+        <button id="voltar" onclick="irmenu()">Voltar</button>
 
         <div class="jogoMemoria">
             <div class="linha">
-            <div id="card1"><img src="cards/hornet.png" class="card"></div>
-            <div id="card2"><img src="cards/lace.png" class="card"></div>
-            <div id="card3"><img src="cards/trobio.png" class="card"></div>
-            <div id="card7"><img src="cards/sherma.png" class="card"></div>
+                <div class="card" data-character="hornet" onclick="this.classList.toggle('virada')">
+                    <div class="face frente"><img src="cards/hornet.png" alt="Hornet"></div>
+                    <div class="face verso"><img src="cards/fundo.png" alt="Verso"></div>
+                </div>
+                <div class="card" data-character="lace" onclick="this.classList.toggle('virada')">
+                    <div class="face frente"><img src="cards/lace.png" alt="Lace"></div>
+                    <div class="face verso"><img src="cards/fundo.png" alt="Verso"></div>
+                </div>
+                <div class="card" data-character="trobio" onclick="this.classList.toggle('virada')">
+                    <div class="face frente"><img src="cards/trobio.png" alt="Trobio"></div>
+                    <div class="face verso"><img src="cards/fundo.png" alt="Verso"></div>
+                </div>
+                <div class="card" data-character="sherma" onclick="this.classList.toggle('virada')">
+                    <div class="face frente"><img src="cards/sherma.png" alt="Sherma"></div>
+                    <div class="face verso"><img src="cards/fundo.png" alt="Verso"></div>
+                </div>
             </div>
+
             <div class="linha">
-            <div id="card8"><img src="cards/garmond.png" class="card"></div>
-            <div id="card9"><img src="cards/shakra.png" class="card"></div>            
-            <div id="card6"><img src="cards/trobio.png" class="card"></div>
-            <div id="card7"><img src="cards/sherma.png" class="card"></div>
+                <div class="card" data-character="garmond" onclick="this.classList.toggle('virada')">
+                    <div class="face frente"><img src="cards/garmond.png" alt="Garmond"></div>
+                    <div class="face verso"><img src="cards/fundo.png" alt="Verso"></div>
+                </div>
+                <div class="card" data-character="shakra" onclick="this.classList.toggle('virada')">
+                    <div class="face frente"><img src="cards/shakra.png" alt="Shakra"></div>
+                    <div class="face verso"><img src="cards/fundo.png" alt="Verso"></div>
+                </div>            
+                <div class="card" data-character="trobio" onclick="this.classList.toggle('virada')">
+                    <div class="face frente"><img src="cards/trobio.png" alt="Trobio"></div>
+                    <div class="face verso"><img src="cards/fundo.png" alt="Verso"></div>
+                </div>
+                <div class="card" data-character="sherma" onclick="this.classList.toggle('virada')">
+                    <div class="face frente"><img src="cards/sherma.png" alt="Sherma"></div>
+                    <div class="face verso"><img src="cards/fundo.png" alt="Verso"></div>
+                </div>
             </div>
+
             <div class="linha">
-            <div id="card1"><img src="cards/hornet.png" class="card"></div>
-            <div id="card2"><img src="cards/lace.png" class="card"></div>
-            <div id="card8"><img src="cards/garmond.png" class="card"></div>
-            <div id="card9"><img src="cards/shakra.png" class="card"></div>
+                <div class="card" data-character="hornet" onclick="this.classList.toggle('virada')">
+                    <div class="face frente"><img src="cards/hornet.png" alt="Hornet"></div>
+                    <div class="face verso"><img src="cards/fundo.png" alt="Verso"></div>
+                </div>
+                <div class="card" data-character="lace" onclick="this.classList.toggle('virada')">
+                    <div class="face frente"><img src="cards/lace.png" alt="Lace"></div>
+                    <div class="face verso"><img src="cards/fundo.png" alt="Verso"></div>
+                </div>
+                <div class="card" data-character="garmond" onclick="this.classList.toggle('virada')">
+                    <div class="face frente"><img src="cards/garmond.png" alt="Garmond"></div>
+                    <div class="face verso"><img src="cards/fundo.png" alt="Verso"></div>
+                </div>
+                <div class="card" data-character="shakra" onclick="this.classList.toggle('virada')">
+                    <div class="face frente"><img src="cards/shakra.png" alt="Shakra"></div>
+                    <div class="face verso"><img src="cards/fundo.png" alt="Verso"></div>
+                </div>
             </div>
         </div>
 
-        <button id="voltar" onclick="irmenu()">Voltar</button>
-
         <div class="timer"><h1><span>00:00</span></h1></div>
-    </div>    
-        
+    </div>        
 
     <div class="ember"><div class="inner"></div></div>
     <div class="ember"><div class="inner"></div></div>
