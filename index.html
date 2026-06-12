@@ -10,16 +10,16 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&display=swap" rel="stylesheet">
 
-    <script src="script.js"></script>
+    <script src="script.js" defer></script>
 </head>
 <body>
 
     <div id="menu">
         <img class="logo" src="logo.png" alt="Jogo da memória">
         <div class="botoes"> 
-            <button class="buttom" id="btn1">Fácil</button>
-            <button class="buttom" id="btn2">Normal</button>
-            <button class="buttom" id="btn3">Dificil</button>
+            <button class="buttom" id="btn1" onclick="selecionarDificuldade('facil', this)">Fácil</button>
+            <button class="buttom" id="btn2" onclick="selecionarDificuldade('normal', this)">Normal</button>
+            <button class="buttom" id="btn3" onclick="selecionarDificuldade('dificil', this)">Difícil</button>
             <button class="buttom" id="btn4">Vazio</button>
         </div>
         <button class="comecar" onclick="comecarjogo()">Começar</button>
@@ -28,66 +28,9 @@
     <div id="jogo">
         <button id="voltar" onclick="irmenu()">Voltar</button>
 
-        <div class="jogoMemoria">
-            <div class="linha">
-                <div class="card" data-character="hornet" onclick="this.classList.toggle('virada')">
-                    <div class="face frente"><img src="cards/hornet.png" alt="Hornet"></div>
-                    <div class="face verso"><img src="cards/fundo.png" alt="Verso"></div>
-                </div>
-                <div class="card" data-character="lace" onclick="this.classList.toggle('virada')">
-                    <div class="face frente"><img src="cards/lace.png" alt="Lace"></div>
-                    <div class="face verso"><img src="cards/fundo.png" alt="Verso"></div>
-                </div>
-                <div class="card" data-character="trobio" onclick="this.classList.toggle('virada')">
-                    <div class="face frente"><img src="cards/trobio.png" alt="Trobio"></div>
-                    <div class="face verso"><img src="cards/fundo.png" alt="Verso"></div>
-                </div>
-                <div class="card" data-character="sherma" onclick="this.classList.toggle('virada')">
-                    <div class="face frente"><img src="cards/sherma.png" alt="Sherma"></div>
-                    <div class="face verso"><img src="cards/fundo.png" alt="Verso"></div>
-                </div>
-            </div>
+        <div class="jogoMemoria" id="tabuleiro"></div>
 
-            <div class="linha">
-                <div class="card" data-character="garmond" onclick="this.classList.toggle('virada')">
-                    <div class="face frente"><img src="cards/garmond.png" alt="Garmond"></div>
-                    <div class="face verso"><img src="cards/fundo.png" alt="Verso"></div>
-                </div>
-                <div class="card" data-character="shakra" onclick="this.classList.toggle('virada')">
-                    <div class="face frente"><img src="cards/shakra.png" alt="Shakra"></div>
-                    <div class="face verso"><img src="cards/fundo.png" alt="Verso"></div>
-                </div>            
-                <div class="card" data-character="trobio" onclick="this.classList.toggle('virada')">
-                    <div class="face frente"><img src="cards/trobio.png" alt="Trobio"></div>
-                    <div class="face verso"><img src="cards/fundo.png" alt="Verso"></div>
-                </div>
-                <div class="card" data-character="sherma" onclick="this.classList.toggle('virada')">
-                    <div class="face frente"><img src="cards/sherma.png" alt="Sherma"></div>
-                    <div class="face verso"><img src="cards/fundo.png" alt="Verso"></div>
-                </div>
-            </div>
-
-            <div class="linha">
-                <div class="card" data-character="hornet" onclick="this.classList.toggle('virada')">
-                    <div class="face frente"><img src="cards/hornet.png" alt="Hornet"></div>
-                    <div class="face verso"><img src="cards/fundo.png" alt="Verso"></div>
-                </div>
-                <div class="card" data-character="lace" onclick="this.classList.toggle('virada')">
-                    <div class="face frente"><img src="cards/lace.png" alt="Lace"></div>
-                    <div class="face verso"><img src="cards/fundo.png" alt="Verso"></div>
-                </div>
-                <div class="card" data-character="garmond" onclick="this.classList.toggle('virada')">
-                    <div class="face frente"><img src="cards/garmond.png" alt="Garmond"></div>
-                    <div class="face verso"><img src="cards/fundo.png" alt="Verso"></div>
-                </div>
-                <div class="card" data-character="shakra" onclick="this.classList.toggle('virada')">
-                    <div class="face frente"><img src="cards/shakra.png" alt="Shakra"></div>
-                    <div class="face verso"><img src="cards/fundo.png" alt="Verso"></div>
-                </div>
-            </div>
-        </div>
-
-        <div class="timer"><h1><span>00:00</span></h1></div>
+        <div class="timer"><h1 id="tempoExibido">00:00</h1></div>
     </div>        
 
     <div class="ember"><div class="inner"></div></div>

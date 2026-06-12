@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Navbar Profissional</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* ==========================================================================
+           RESET E VARIÁVEIS DE ESTILO
+           ========================================================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --bg-main: #121212;         /* Fundo escuro principal */
+            --bg-navbar: #1a1a1a;       /* Fundo da navbar ligeiramente mais claro */
+            --color-gold: #ffcc00;      /* Dourado vibrante para destaques */
+            --color-text: #ffffff;      /* Texto principal */
+            --color-text-muted: #aaaaaa;/* Texto secundário/ícones */
+            --nav-width-collapsed: 70px;/* Largura da barra fechada */
+            --nav-width-expanded: 240px;/* Largura da barra aberta */
+            --transition-speed: 0.3s;   /* Velocidade da animação */
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--color-text);
+            display: flex;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* ==========================================================================
+           ESTILIZAÇÃO DA NAVBAR EXPANSIVA
+           ========================================================================== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100vh;
+            width: var(--nav-width-collapsed);
+            background-color: var(--bg-navbar);
+            border-right: 2px solid rgba(255, 204, 0, 0.1); /* Linha dourada sutil */
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 20px 0;
+            transition: width var(--transition-speed) ease;
+            z-index: 1000;
+            overflow: hidden;
+        }
+
+        /* Efeito de expansão ao passar o mouse */
+        .navbar:hover {
+            width: var(--nav-width-expanded);
+            border-right: 2px solid var(--color-gold); /* Destaca o dourado ao abrir */
+            box-shadow: 5px 0 25px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Topo da Navbar (Menu Hamburguer / Logo) */
+        .nav-header {
+            display: flex;
+            align-items: center;
+            padding: 0 22px;
+            margin-bottom: 40px;
+            height: 40px;
+        }
+
+        .nav-header .menu-icon {
+            font-size: 1.5rem;
+            color: var(--color-gold);
+            cursor: pointer;
+        }
+
+        .nav-header .logo-text {
+            margin-left: 25px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: var(--color-text);
+            white-space: nowrap;
+            opacity: 0;
+            transition: opacity var(--transition-speed) ease;
+        }
+
+        .navbar:hover .logo-text {
+            opacity: 1;
+        }
+
+        /* Links de Navegação */
+        .nav-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            flex-grow: 1;
+        }
+
+        .nav-item {
+            width: 100%;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            height: 50px;
+            padding: 0 22px;
+            text-decoration: none;
+            color: var(--color-text-muted);
+            border-left: 4px solid transparent;
+            transition: all 0.2s ease;
+        }
+
+        /* Efeitos de Hover nos Links */
+        .nav-link:hover, .nav-link.active {
+            color: var(--color-text);
+            background-color: rgba(255, 204, 0, 0.05); /* Fundo dourado bem transparente */
+            border-left: 4px solid var(--color-gold);   /* Barra dourada na esquerda */
+        }
+
+        .nav-link:hover i, .nav-link.active i {
+            color: var(--color-gold);
+        }
+
+        /* Ícones dos Links */
+        .nav-link i {
+            font-size: 1.3rem;
+            min-width: 30px;
+            text-align: center;
+            transition: color 0.2s ease;
+        }
+
+        /* Texto dos Links (Escondidos por padrão) */
+        .link-text {
+            margin-left: 20px;
+            white-space: nowrap;
+            opacity: 0;
+            transition: opacity var(--transition-speed) ease;
+        }
+
+        /* Mostra o texto quando a navbar expandir */
+        .navbar:hover .link-text {
+            opacity: 1;
+        }
+
+        /* Rodapé da Navbar (Perfil do Usuário) */
+        .nav-footer {
+            display: flex;
+            align-items: center;
+            padding: 0 15px;
+            height: 60px;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 2px solid var(--color-gold);
+            object-fit: cover;
+        }
+
+        .user-info {
+            margin-left: 15px;
+            display: flex;
+            flex-direction: column;
+            white-space: nowrap;
+            opacity: 0;
+            transition: opacity var(--transition-speed) ease;
+        }
+
+        .navbar:hover .user-info {
+            opacity: 1;
+        }
+
+        .user-name {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--color-text);
+        }
+
+        .user-role {
+            font-size: 0.75rem;
+            color: var(--color-gold);
+        }
+
+        /* ==========================================================================
+           CONTEÚDO PRINCIPAL (ÁREA DA DIREITA)
+           ========================================================================== */
+        .main-content {
+            margin-left: var(--nav-width-collapsed);
+            padding: 40px;
+            width: 100%;
+            transition: margin-left var(--transition-speed) ease;
+        }
+
+        /* Se quiser que o conteúdo empurre junto com a navbar, use essa regra: */
+        /* body:has(.navbar:hover) .main-content { margin-left: var(--nav-width-expanded); } */
+
+        .welcome-title {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            font-weight: 700;
+        }
+
+        /* Exemplo dos seus cards de projetos */
+        .project-section {
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background-color: #161616;
+            border-radius: 8px;
+            padding: 25px;
+        }
+
+        .project-section h2 {
+            color: var(--color-gold);
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+
+        .grid-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background-color: #202020;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            height: 250px;
+            border-radius: 6px;
+            transition: transform 0.2s, border-color 0.2s;
+            cursor: pointer;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: var(--color-gold);
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-header">
+            <i class="fa-solid fa-bars menu-icon"></i>
+            <span class="logo-text">DevSystem</span>
+        </div>
+
+        <ul class="nav-links">
+            <li class="nav-item">
+                <a href="#" class="nav-link active">
+                    <i class="fa-solid fa-house"></i>
+                    <span class="link-text">Início</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#" class="nav-link">
+                    <i class="fa-solid fa-folder-open"></i>
+                    <span class="link-text">Meus Projetos</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#" class="nav-link">
+                    <i class="fa-solid fa-book"></i>
+                    <span class="link-text">Biblioteca</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#" class="nav-link">
+                    <i class="fa-solid fa-gear"></i>
+                    <span class="link-text">Configurações</span>
+                </a>
+            </li>
+        </ul>
+
+        <div class="nav-footer">
+            <img src="https://via.placeholder.com/150" alt="Foto de Manoel" class="user-avatar">
+            <div class="user-info">
+                <span class="user-name">Manoel</span>
+                <span class="user-role">Dev Sênior</span>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <h1 class="welcome-title">Bem Vindo Manoel !</h1>
+        
+        <section class="project-section">
+            <h2>Sistema de biblioteca</h2>
+            
+            <div class="grid-cards">
+                <div class="card"></div>
+                <div class="card"></div>
+                <div class="card"></div>
+            </div>
+        </section>
+    </main>
+
+</body>
+</html>

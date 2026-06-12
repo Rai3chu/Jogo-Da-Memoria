@@ -1,130 +1,191 @@
-let cards = [
-    //   img  / id  / id par   imagem guarda o caminho da imagem o id e o id do par
-    ["hornet.png", 0 , 1 ]
-    ["hornet.png", 1 , 0 ]
-    ["lace.png",   2 , 3 ]
-    ["lace.png",   3 , 2 ]
-    ["shakra.png", 4 , 5 ]
-    ["shakra.png", 5 , 4 ]
-    ["sherma.png", 6 , 7 ]
-    ["sherma.png", 7 , 6 ]
-    ["trobio.png", 8 , 9 ]
-    ["trobio.png", 9 , 8 ]
-    ["grindle.png",10, 11]
-    ["grindle.png",11, 10]
+// CORREÇÃO: Nome alterado para listaCartasOriginais para bater com a função de renderização
+const listaCartasOriginais = [
+    { img: "hornet.png", character: "hornet" },
+    { img: "hornet.png", character: "hornet" },
+    { img: "lace.png", character: "lace" },
+    { img: "lace.png", character: "lace" },
+    { img: "shakra.png", character: "shakra" },
+    { img: "shakra.png", character: "shakra" },
+    { img: "sherma.png", character: "sherma" },
+    { img: "sherma.png", character: "sherma" },
+    { img: "trobio.png", character: "trobio" },
+    { img: "trobio.png", character: "trobio" },
+    { img: "garmond.png", character: "garmond" },
+    { img: "garmond.png", character: "garmond" }
 ];
 
-function embaralhar(array) { 
-    return [...array].sort(() => Math.random() - 0.5);
+// Configurações de tempo por dificuldade (em segundos)
+const temposDificuldade = {
+    facil: 60,
+    normal: 40,
+    dificil: 20
+};
+
+let dificuldadeSelecionada = 'normal'; // Padrão
+let tempoRestante = 0;
+let intervaloCronometro = null;
+
+let primeiraCarta = null;
+let segundaCarta = null;
+let travarTabuleiro = false;
+let paresEncontrados = 0;
+
+// Altera a dificuldade ativa no menu
+function selecionarDificuldade(dificuldade, botao) {
+    dificuldadeSelecionada = dificuldade;
+    
+    // Remove a classe de seleção de todos os botões e adiciona no atual
+    document.querySelectorAll('.botoes .buttom').forEach(btn => {
+        btn.classList.remove('selecionado');
+    });
+    botao.classList.add('selecionado');
 }
 
-function jogo(){
-
+// Algoritmo Fisher-Yates para embaralhamento real
+function embaralhar(array) {
+    let m = array.length, t, i;
+    while (m) {
+        i = Math.floor(Math.random() * m--);
+        t = array[m];
+        array[m] = array[i];
+        array[i] = t;
+    }
+    return array;
 }
 
- function comecarjogo(){
-    document.getElementById("menu").style.display = "none"
-    document.getElementById("jogo").style.display = "flex"
+// Monta as linhas e os cards dinamicamente na tela
+function gerarTabuleiro() {
+    const tabuleiro = document.getElementById("tabuleiro");
+    tabuleiro.innerHTML = ""; // Limpa jogos anteriores
 
+    // Agora a referência casa perfeitamente com a constante global
+    const cartasEmbaralhadas = embaralhar([...listaCartasOriginais]);
     
+    // Criando uma estrutura de grade: 3 linhas com 4 cartas cada
+    const totalColunas = 4;
+    let linhaAtual;
+
+    cartasEmbaralhadas.forEach((carta, index) => {
+        if (index % totalColunas === 0) {
+            linhaAtual = document.createElement("div");
+            linhaAtual.classList.add("linha");
+            tabuleiro.appendChild(linhaAtual);
+        }
+
+        const cardElement = document.createElement("div");
+        cardElement.classList.add("card");
+        cardElement.dataset.character = carta.character;
+        cardElement.addEventListener("click", virarCarta);
+
+        cardElement.innerHTML = `
+            <div class="face frente"><img src="cards/${carta.img}" alt="${carta.character}"></div>
+            <div class="face verso"><img src="cards/fundo.png" alt="Verso"></div>
+        `;
+
+        linhaAtual.appendChild(cardElement);
+    });
+}
+
+// Controla as regras de clique e virada de cartas
+function virarCarta() {
+    if (travarTabuleiro) return;
+    if (this === primeiraCarta) return; // Evita clicar duas vezes no mesmo card
+
+    this.classList.add("virada");
+
+    if (!primeiraCarta) {
+        primeiraCarta = this;
+        return;
+    }
+
+    segundaCarta = this;
+    verificarPar();
+}
+
+// Verifica se os atributos data-character combinam
+function verificarPar() {
+    let ePar = primeiraCarta.dataset.character === segundaCarta.dataset.character;
+    ePar ? desabilitarCartas() : desvirarCartas();
+}
+
+function desabilitarCartas() {
+    primeiraCarta.removeEventListener("click", virarCarta);
+    segundaCarta.removeEventListener("click", virarCarta);
     
- }
+    paresEncontrados++;
+    resetarTurno();
 
- 
+    // Condição de Vitória
+    if (paresEncontrados === listaCartasOriginais.length / 2) {
+        clearInterval(intervaloCronometro);
+        setTimeout(() => {
+            alert("Parabéns! Você venceu o jogo antes do tempo acabar!");
+            irmenu();
+        }, 500);
+    }
+}
 
+function desvirarCartas() {
+    travarTabuleiro = true;
 
- function irmenu(){
-    document.getElementById("jogo").style.display = "none"
-    document.getElementById("menu").style.display = "flex"
- }
+    setTimeout(() => {
+        primeiraCarta.classList.remove("virada");
+        segundaCarta.classList.remove("virada");
+        resetarTurno();
+    }, 1000); // Dá 1 segundo para memorizar
+}
 
- /**
- * NOTAS DE DESENVOLVIMENTO: JOGO DA MEMÓRIA (ESTRUTURAÇÃO E LÓGICA)
- * * Objetivo: Mapear a matriz de dados [imagem, posicao, posicaoPar] para os 
- * elementos visuais (HTML) e garantir o comportamento dinâmico do tabuleiro.
- */
+function resetarTurno() {
+    [primeiraCarta, segundaCarta] = [null, null];
+    travarTabuleiro = false;
+}
 
-// =========================================================================
-// 1. O ELO ENTRE OS DADOS E A TELA (DVs vs. ARRAYS)
-// =========================================================================
+// Formata segundos em string estruturada MM:SS
+function formatarTempo(tempo) {
+    let minutos = Math.floor(tempo / 60);
+    let segundos = tempo % 60;
+    return `${String(minutos).padStart(2, '0')}:${String(segundos).padStart(2, '0')}`;
+}
 
-/* Para que a tela saiba quem é quem sem expor as respostas diretamente no HTML:
-   
-   - Elemento HTML como "Espelho": Cada DIV precisa carregar uma identidade única 
-     que corresponda ao índice ou à posição do seu array de dados.
-     *Dica:* Explore as propriedades 'data-*' do HTML5 (ex: data-index). Elas 
-     são perfeitas para guardar essa coordenada oculta na DIV.
+// Inicia a partida e dispara o cronômetro regressivo
+function comecarjogo() {
+    document.getElementById("menu").style.display = "none";
+    document.getElementById("jogo").style.display = "flex";
 
-   - Renderização Dinâmica: Em vez de criar as DIVs manualmente no HTML, 
-     use o JavaScript para percorrer a sua lista de cartas principais.
-     Para cada item da lista, gere uma DIV, injete o identificador dela e 
-     adicione-a ao container do tabuleiro.
+    // Reseta status lógico do jogo
+    paresEncontrados = 0;
+    resetarTurno();
+    
+    // Configura e renderiza tabuleiro
+    gerarTabuleiro();
 
-   - O Gatilho do Clique: Ao clicar em uma DIV, o evento ('click') deve ler 
-     esse identificador oculto. Com esse número em mãos, você faz a busca 
-     no seu array original para saber qual imagem revelar e qual é o par correspondente.
-*/
+    // Define o tempo baseado na dificuldade escolhida
+    tempoRestante = temposDificuldade[dificuldadeSelecionada];
+    document.getElementById("tempoExibido").innerText = formatarTempo(tempoRestante);
 
-// =========================================================================
-// 2. EMBARALHAMENTO (DEIXAR AS POSIÇÕES ALEATÓRIAS)
-// =========================================================================
+    // Inicia contagem regressiva
+    clearInterval(intervaloCronometro);
+    intervaloCronometro = setInterval(() => {
+        tempoRestante--;
+        document.getElementById("tempoExibido").innerText = formatarTempo(tempoRestante);
 
-/* Para que o jogo mude a cada partida, o segredo é mexer na ordem dos dados 
-   ANTES de renderizá-los na tela.
-   
-   - A Armadilha do 'sort()': Evite usar `array.sort(() => Math.random() - 0.5)`. 
-     Embora pareça simples, esse método não distribui as cartas de forma 
-     verdadeiramente aleatória (algumas posições ficam viciadas).
+        if (tempoRestante <= 0) {
+            clearInterval(intervaloCronometro);
+            alert("O tempo acabou! Fim de Jogo.");
+            irmenu();
+        }
+    }, 1000);
+}
 
-   - O Caminho Elegante (Fisher-Yates): O algoritmo ideal funciona de trás para frente. 
-     Você começa do último elemento do array, escolhe um índice aleatório anterior 
-     a ele, e troca os dois de lugar. Depois, avança para o penúltimo elemento 
-     e repete o processo até chegar ao início.
+// Retorna para a tela de menu limpando processos
+function irmenu() {
+    clearInterval(intervaloCronometro);
+    document.getElementById("jogo").style.display = "none";
+    document.getElementById("menu").style.display = "flex";
+}
 
-   - Ajuste de Posição pós-embaralhamento: Como suas cartas têm um valor de 
-     "posição" estático dentro do array de 3 elementos, lembre-se de decidir se:
-     1. A "posição" guardada será o índice real da carta após o embaralhamento.
-     2. Ou se o embaralhamento apenas dita a ordem visual, enquanto o ID lógico 
-        da carta permanece intacto para a validação do par.
-*/
-
-// =========================================================================
-// 3. FLUXO LOGÍSTICO DE COMPARAÇÃO (INSIGHTS)
-// =========================================================================
-
-/*
-   - Estado do Jogo: Mantenha um array temporário para guardar o rastro das 
-     cartas viradas na rodada atual (máximo 2).
-   
-   - A Validação: Quando a segunda carta for virada, compare o identificador 
-     dela com o 'posicaoPar' da primeira (ou vice-versa). Se baterem, ponto para 
-     o jogador. Se não, use um breve 'setTimeout' para esconder as imagens 
-     novamente, dando tempo para o jogador memorizar antes do próximo movimento.
-*/
-
-
-
-
-//Lógica formatação de tempo ===================================================================================
-// let tempoSegundos = 0;
-//     function formatarTempo(tempo) {
-//     let horas = Math.floor(tempo / 3600);
-//     let minutos = Math.floor((tempo % 3600) / 60);
-//     let segundos = tempo % 60;
-
-//     return `${String(horas).padStart(2, '0')}:${String(minutos).padStart(2, '0')}:${String(segundos).padStart(2, '0')}`;
-// }
-
-//     intervalo = setInterval(() => {
-//         tempoSegundos++;
-
-//         document.getElementById("tempo").innerText = 
-//         formatarTempo(tempoSegundos);
-//         if (tempoSegundos >= 10) {
-//             clearInterval(intervalo);
-//             alert("Tempo esgotado!");
-//             sessionStorage.clear();
-//             window.location.href = "resultado.html"
-//         }  
-//     }, 1000);
-
+// Marca o botão normal como selecionado visualmente na inicialização do script
+document.addEventListener("DOMContentLoaded", () => {
+    const btnNormal = document.getElementById("btn2");
+    if(btnNormal) btnNormal.classList.add("selecionado");
+});

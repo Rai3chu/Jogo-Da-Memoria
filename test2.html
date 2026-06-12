@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Top Navbar Profissional</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* ==========================================================================
+           RESET E VARIÁVEIS DE ESTILO
+           ========================================================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --bg-main: #121212;         /* Fundo escuro principal */
+            --bg-navbar: #1a1a1a;       /* Fundo da navbar */
+            --color-gold: #ffcc00;      /* Dourado para destaques */
+            --color-text: #ffffff;      /* Texto principal */
+            --color-text-muted: #aaaaaa;/* Texto secundário/ícones */
+            --nav-height: 70px;         /* Altura da barra superior */
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--color-text);
+            min-height: 100vh;
+            padding-top: var(--nav-height); /* Evita que o conteúdo suma atrás da navbar */
+        }
+
+        /* ==========================================================================
+           ESTILIZAÇÃO DA NAVBAR SUPERIOR (TOP NAVBAR)
+           ========================================================================== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: var(--nav-height);
+            background-color: var(--bg-navbar);
+            border-bottom: 2px solid rgba(255, 204, 0, 0.15); /* Linha dourada sutil inferior */
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 40px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+            z-index: 1000;
+        }
+
+        /* Lado Esquerdo: Logo / Nome do Sistema */
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .nav-brand .menu-icon {
+            font-size: 1.3rem;
+            color: var(--color-gold);
+            cursor: pointer;
+        }
+
+        .nav-brand .logo-text {
+            font-size: 1.2rem;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+        }
+
+        /* Centro: Links de Navegação */
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 5px;
+            height: 100%;
+            align-items: center;
+        }
+
+        .nav-item {
+            height: 100%;
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--color-text-muted);
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+
+        /* Efeitos de Hover e Link Ativo */
+        .nav-link:hover, .nav-link.active {
+            color: var(--color-text);
+            background-color: rgba(255, 204, 0, 0.08); /* Fundo dourado sutil */
+        }
+
+        .nav-link:hover i, .nav-link.active i {
+            color: var(--color-gold);
+        }
+
+        /* Lado Direito: Perfil do Usuário */
+        .nav-user {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            padding: 5px 10px;
+            border-radius: 8px;
+            transition: background-color 0.2s;
+        }
+
+        .nav-user:hover {
+            background-color: rgba(255, 255, 255, 0.03);
+        }
+
+        .user-details {
+            display: flex;
+            flex-direction: column;
+            text-align: right;
+        }
+
+        .user-name {
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .user-role {
+            font-size: 0.75rem;
+            color: var(--color-gold);
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 2px solid var(--color-gold);
+            object-fit: cover;
+        }
+
+        /* ==========================================================================
+           CONTEÚDO PRINCIPAL
+           ========================================================================== */
+        .main-content {
+            padding: 40px;
+            max-width: 1200px;
+            margin: 0 auto; /* Centraliza o conteúdo em telas muito grandes */
+        }
+
+        .welcome-title {
+            font-size: 2.3rem;
+            margin-bottom: 30px;
+            font-weight: 700;
+        }
+
+        /* Container do Projeto */
+        .project-section {
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            background-color: #161616;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+        }
+
+        .project-section h2 {
+            color: var(--color-gold);
+            margin-bottom: 25px;
+            font-size: 1.4rem;
+        }
+
+        /* Grid dos Cards */
+        .grid-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background-color: #1e1e1e;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            height: 280px;
+            border-radius: 8px;
+            transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+            cursor: pointer;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: var(--color-gold);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-brand">
+            <i class="fa-solid fa-bars menu-icon"></i>
+            <span class="logo-text">DevSystem</span>
+        </div>
+
+        <ul class="nav-menu">
+            <li class="nav-item">
+                <a href="#" class="nav-link active">
+                    <i class="fa-solid fa-house"></i>
+                    <span>Início</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#" class="nav-link">
+                    <i class="fa-solid fa-folder-open"></i>
+                    <span>Projetos</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#" class="nav-link">
+                    <i class="fa-solid fa-book"></i>
+                    <span>Biblioteca</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#" class="nav-link">
+                    <i class="fa-solid fa-gear"></i>
+                    <span>Configurações</span>
+                </a>
+            </li>
+        </ul>
+
+        <div class="nav-user">
+            <div class="user-details">
+                <span class="user-name">Manoel</span>
+                <span class="user-role">Dev Sênior</span>
+            </div>
+            <img src="https://via.placeholder.com/150" alt="Foto do Usuário" class="user-avatar">
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <h1 class="welcome-title">Bem Vindo Manoel !</h1>
+        
+        <section class="project-section">
+            <h2>Sistema de biblioteca</h2>
+            
+            <div class="grid-cards">
+                <div class="card"></div>
+                <div class="card"></div>
+                <div class="card"></div>
+            </div>
+        </section>
+    </main>
+
+</body>
+</html>

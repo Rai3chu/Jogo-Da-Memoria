@@ -22,10 +22,10 @@ body{
 
 /* Menu -----------------------------------------------------------------------*/
 #menu{
-display: flex;
-justify-content: center;
-align-items: center;
-flex-direction: column;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
 }
 
 .logo{
@@ -35,15 +35,10 @@ flex-direction: column;
   margin-bottom: 50px;
 }
 
-.conteudo{
-    z-index: 5;
+.botoes {
     display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 100%;
+    gap: 15px;
 }
-
-
 
 .buttom{
   z-index: 5;
@@ -53,34 +48,29 @@ flex-direction: column;
   width: 140px;
   height: 50px;
   border-radius: 10px;
-  border: none;
-  margin-left: 30px;
-  transition: transform 0.2s ease-in-out;
-  text-shadow: 1px 1px 2px rgb(175, 175, 175),
-             -1px -1px 2px rgb(184, 184, 184);
-
+  border: 2px solid transparent;
+  transition: transform 0.2s ease-in-out, border-color 0.2s;
+  text-shadow: 1px 1px 2px rgb(175, 175, 175), -1px -1px 2px rgb(184, 184, 184);
+  cursor: pointer;
 }
 
 .buttom:hover{
   transform: scale(1.1);
 }
 
-#btn1{   /*Facil*/
-background-color: #998774;
+/* Classe aplicada via JS para marcar a dificuldade selecionada */
+.buttom.selecionado {
+    border-color: #fff;
+    box-shadow: 0 0 10px #fff;
 }
-#btn2{   /*Médio*/
-background-color: #494f55;
-}
-#btn3{   /*Dificil*/
-background-color: #781414;
-}
-#btn4{ /*Vazio*/
-display: none ;  
-background-color: #070707;
-text-shadow: 1px 1px 2px white,
-             -1px -1px 2px white,
-             2px 2px 2px rgb(37, 37, 37),
-             -2px -2px 2px rgb(46, 46, 46);
+
+#btn1{ background-color: #998774; }
+#btn2{ background-color: #494f55; }
+#btn3{ background-color: #781414; }
+#btn4{ 
+    display: none ;  
+    background-color: #070707;
+    text-shadow: 1px 1px 2px white, -1px -1px 2px white, 2px 2px 2px rgb(37, 37, 37), -2px -2px 2px rgb(46, 46, 46);
 }
 
 .comecar{
@@ -89,17 +79,16 @@ text-shadow: 1px 1px 2px white,
   color: rgb(255, 255, 255);
   font-size: 1.9em;
   font-weight: 800;
-  background: url(timerbg.png);
+  background: url(timerbg.png) no-repeat center;
   background-size: cover;
-  
   width: 170px;
   height: 110px;
   border-radius: 4px;
   border: none;
-  margin: 40px;
+  margin-top: 60px;
   padding-top: 5px ;
-  margin-top: 100px;
   transition: transform 0.3s ease-in-out;
+  cursor: pointer;
 }
 
 .comecar:hover{
@@ -108,13 +97,14 @@ text-shadow: 1px 1px 2px white,
 
 /* Jogo -----------------------------------------------------------------------*/
 #jogo {
-    display: none; /* Alterado para flex dinamicamente via JS */
+    display: none; 
     justify-content: center;
     align-items: center;
     flex-direction: column;
-    perspective: 1000px;/* Ajuda no 3d das cartas */
+    perspective: 1000px;
     min-width: 100vh;
     min-height: 100vh;
+    position: relative;
 }
 
 .jogoMemoria {
@@ -131,7 +121,6 @@ text-shadow: 1px 1px 2px white,
     gap: 25px;
 }
 
-
 .card {
     width: 120px; 
     height: 180px;
@@ -142,24 +131,22 @@ text-shadow: 1px 1px 2px white,
 }
 
 .card:hover{
-  transform: scale(1.2);
+  transform: scale(1.05);
 }
 
-/* === Classe pro js viara carta === */
 .card.virada {
     transform: rotateY(180deg);
 }
 
-/* CORREÇÃO AQUI: Mantém os 180 graus e adiciona o aumento de tamanho */
 .card.virada:hover {
-    transform: rotateY(180deg) scale(1.2);
+    transform: rotateY(180deg) scale(1.05);
 }
 
 .face {
     position: absolute;
     width: 100%;
     height: 100%;
-    backface-visibility: hidden; /* Oculta a face que estiver virada para trás */
+    backface-visibility: hidden; 
     border-radius: 8px;
     overflow: hidden;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
@@ -168,7 +155,7 @@ text-shadow: 1px 1px 2px white,
 .face img {
     width: 100%;
     height: 100%;
-    object-fit: cover; /* Garante que a imagem preencha o espaço sem distorcer */
+    object-fit: cover; 
 }
 
 .frente {
@@ -179,14 +166,11 @@ text-shadow: 1px 1px 2px white,
     transform: rotateY(0deg);
 }
 
-
-
 #voltar{
   display: block;
   background-image: url(timerbg.png);
-  background-size: contain;
   background-size: cover;
-  background-color: transparent;
+  background-color: #070707;
   font-family: "Cinzel",serif;
   font-size: 1.3em;
   color: white;
@@ -194,9 +178,10 @@ text-shadow: 1px 1px 2px white,
   width: 100px;
   position: absolute;
   top: 20px;
-  left: -390px;
+  left: 20px;
   border: none;
   padding-top: 8px;
+  margin-left: 300px;
   cursor: pointer;
 }
 
@@ -205,7 +190,7 @@ text-shadow: 1px 1px 2px white,
   margin-top: 20px;
 }
 
-/* Animação de brasas ======================================================================= */
+/* Animação de brasas -------------------------------------------------------- */
 .ember {
   width: 8px;
   height: 16px;
@@ -218,21 +203,15 @@ text-shadow: 1px 1px 2px white,
   user-select: none;
   cursor: default;
   pointer-events: none;
-
- 
   animation: ember-rise 5s linear infinite;
 }
 
-/* A div interna cuida APENAS de balançar */
 .ember .inner {
   width: 100%;
   height: 100%;
   animation: ember-shake 4s ease-in-out infinite;
 }
 
-
-
-/* Keyframes: O movimento propriamente dito */
 @keyframes ember-rise {
   0% { transform: translateY(0); opacity: 0; }
   10% { opacity: 1; }
@@ -242,43 +221,30 @@ text-shadow: 1px 1px 2px white,
 
 @keyframes ember-shake {
   0%, 100% { transform: translateX(0); }
-  50% { transform: translateX(50px); } /* Vai para a direita no meio do caminho e volta */
+  50% { transform: translateX(50px); } 
 }
-/* Variações individuais (Delay e Posição) */
-/* Corrigido o (0) para (12) e revisado os seletores */
 
 .ember:nth-of-type(12) { left: 1%; animation-delay: 0s; }
 .ember:nth-of-type(12) .inner { animation-delay: 0s; }
-
 .ember:first-of-type { left: 10%; animation-delay: 1s; }
 .ember:first-of-type .inner { animation-delay: 1s; }
-
 .ember:nth-of-type(2) { left: 20%; animation-delay: .5s; }
 .ember:nth-of-type(2) .inner { animation-delay: 6s; }
-
 .ember:nth-of-type(3) { left: 30%; animation-delay: 2s; }
 .ember:nth-of-type(3) .inner { animation-delay: 4s; }
-
 .ember:nth-of-type(4) { left: 40%; animation-delay: 2s; }
 .ember:nth-of-type(4) .inner { animation-delay: 2s; }
-
 .ember:nth-of-type(5) { left: 50%; animation-delay: 3s; }
 .ember:nth-of-type(5) .inner { animation-delay: 8s; }
-
 .ember:nth-of-type(6) { left: 60%; animation-delay: 2s; }
 .ember:nth-of-type(6) .inner { animation-delay: 6s; }
-
 .ember:nth-of-type(7) { left: 70%; animation-delay: 1s; }
 .ember:nth-of-type(7) .inner { animation-delay: 2.5s; }
-
 .ember:nth-of-type(8) { left: 80%; animation-delay: 0s; }
 .ember:nth-of-type(8) .inner { animation-delay: 1s; }
-
 .ember:nth-of-type(9) { left: 90%; animation-delay: 1.5s; }
 .ember:nth-of-type(9) .inner { animation-delay: 3s; }
-
 .ember:nth-of-type(10) { left: 25%; animation-delay: 0s; }
 .ember:nth-of-type(10) .inner { animation-delay: 2s; }
-
 .ember:nth-of-type(11) { left: 65%; animation-delay: 2.5s; }
 .ember:nth-of-type(11) .inner { animation-delay: 4s; }
